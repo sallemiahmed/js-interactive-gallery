@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interactive Photo Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #image {
+            width: 575px;
+            height: 350px;
+            margin: 20px auto;
+            background-color: #333;
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 3px solid #333;
+            border-radius: 8px;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+        .gallery img {
+            width: 175px;
+            height: 120px;
+            object-fit: cover;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            border-color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Interactive Photo Gallery</h1>
+
+    <div id="image">Hover over an image below to display here.</div>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=575&h=350&fit=crop"
+             alt="Web Development Workspace"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+
+        <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=575&h=350&fit=crop"
+             alt="Code on Screen"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=575&h=350&fit=crop"
+             alt="Team Collaboration"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=575&h=350&fit=crop"
+             alt="Mobile Design"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=575&h=350&fit=crop"
+             alt="Responsive Design"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+
+        <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?w=575&h=350&fit=crop"
+             alt="Project Planning"
+             onmouseenter="upDate(this)"
+             onmouseleave="unDo()">
+    </div>
+
+    <script>
+        function upDate(previewPic) {
+            var imageDiv = document.getElementById("image");
+            imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+            imageDiv.textContent = previewPic.alt;
+        }
+
+        function unDo() {
+            var imageDiv = document.getElementById("image");
+            imageDiv.style.backgroundImage = "url('')";
+            imageDiv.textContent = "Hover over an image below to display here.";
+        }
+    </script>
+</body>
+</html>
